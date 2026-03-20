@@ -1,0 +1,37 @@
+{
+  "name": "luClaw",
+  "version": "0.1.0",
+  "description": "LuClaw Desktop — AI assistant workstation",
+  "private": true,
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:main": "vite build --config vite.main.config.ts",
+    "build:preload": "vite build --config vite.preload.config.ts",
+    "build:renderer": "vite build --config vite.renderer.config.ts",
+    "bundle:openclaw": "node scripts/bundle-openclaw-runtime.mjs",
+    "package": "node scripts/bundle-openclaw-runtime.mjs && electron-builder",
+    "package:mac": "node scripts/bundle-openclaw-runtime.mjs && electron-builder --mac",
+    "package:win": "node scripts/bundle-openclaw-runtime.mjs && electron-builder --win",
+    "package:linux": "node scripts/bundle-openclaw-runtime.mjs && electron-builder --linux",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@noble/ed25519": "3.0.0",
+    "electron-updater": "^6.3.9",
+    "openclaw": "2026.3.13"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.15.18",
+    "electron": "^36.9.5",
+    "electron-builder": "^26.0.12",
+    "lit": "^3.3.2",
+    "typescript": "^5.9.3",
+    "vite": "8.0.0",
+    "vite-plugin-swc-transform": "^1.1.1"
+  },
+  "overrides": {
+    "isbinaryfile": "^5.0.7"
+  }
+}

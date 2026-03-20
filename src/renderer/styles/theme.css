@@ -1,0 +1,149 @@
+/* ── OpenClaw Desktop Theme ─────────────────────────────
+ * 双主题系统：Light（默认）+ Dark
+ * 通过 html[data-theme="dark"] 切换
+ * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+ */
+
+/* ── Light Theme（默认）──────────────────────────────── */
+
+:root {
+  --oc-bg-primary: #ffffff;
+  --oc-bg-secondary: #f5f5f7;
+  --oc-bg-sidebar: #f0f0f3;
+  --oc-bg-card: #ffffff;
+  --oc-bg-input: #f5f5f7;
+  --oc-bg-hover: #e8e8ec;
+  --oc-bg-active: #dddde3;
+
+  --oc-border: #d4d4dc;
+  --oc-border-subtle: #e6e6ec;
+
+  --oc-text-primary: #1a1a2e;
+  --oc-text-secondary: #6b6b80;
+  --oc-text-muted: #9999aa;
+
+  --oc-accent: #7c5cff;
+  --oc-accent-hover: #6b4ce6;
+  --oc-accent-subtle: rgba(124, 92, 255, 0.08);
+
+  --oc-success: #16a34a;
+  --oc-warning: #d97706;
+  --oc-error: #dc2626;
+  --oc-danger: #dc2626;
+
+  --oc-sidebar-width: 240px;
+  --oc-topbar-height: 52px;
+
+  --oc-radius-sm: 6px;
+  --oc-radius-md: 10px;
+  --oc-radius-lg: 14px;
+
+  --oc-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --oc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  /* 启动页 (splash) */
+  --oc-splash-bg: #fafbff;
+  --oc-splash-logo-bg: #ffffff;
+  --oc-splash-logo-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --oc-splash-track-bg: #e8e8ec;
+  --oc-splash-fill-bg: #1a1a2e;
+
+  --oc-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+  --oc-font-mono: "SF Mono", "Cascadia Code", "JetBrains Mono", monospace;
+
+  color-scheme: light;
+}
+
+/* ── Dark Theme ─────────────────────────────────────── */
+
+html[data-theme="dark"] {
+  --oc-bg-primary: #0f0f14;
+  --oc-bg-secondary: #16161e;
+  --oc-bg-sidebar: #12121a;
+  --oc-bg-card: #1c1c28;
+  --oc-bg-input: #22222e;
+  --oc-bg-hover: #25253a;
+  --oc-bg-active: #2a2a42;
+
+  --oc-border: #2a2a3a;
+  --oc-border-subtle: #1e1e2e;
+
+  --oc-text-primary: #e4e4ef;
+  --oc-text-secondary: #9999aa;
+  --oc-text-muted: #666678;
+
+  --oc-accent: #7c5cff;
+  --oc-accent-hover: #8e72ff;
+  --oc-accent-subtle: rgba(124, 92, 255, 0.12);
+
+  --oc-success: #22c55e;
+  --oc-warning: #f59e0b;
+  --oc-error: #ef4444;
+  --oc-danger: #ef4444;
+
+  --oc-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --oc-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  /* 启动页 (splash) - 深色 */
+  --oc-splash-bg: #0f0f14;
+  --oc-splash-logo-bg: #1c1c28;
+  --oc-splash-logo-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --oc-splash-track-bg: #22222e;
+  --oc-splash-fill-bg: #e4e4ef;
+
+  color-scheme: dark;
+}
+
+/* ── 全局重置 ───────────────────────────────────────── */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--oc-font-sans);
+  font-size: 14px;
+  color: var(--oc-text-primary);
+  background: var(--oc-bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 拖拽区 (macOS title bar) */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--oc-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--oc-text-muted);
+}
+
+/* 选中态 */
+::selection {
+  background: var(--oc-accent-subtle);
+  color: var(--oc-text-primary);
+}

@@ -1,0 +1,60 @@
+appId: ai.luClaw.desktop
+productName: LuClaw
+copyright: Copyright © 2026 LuClaw
+
+directories:
+  output: release
+  buildResources: resources
+
+files:
+  - dist/**/*
+  - "!node_modules/**/*"
+
+# 使用 `npm run bundle:openclaw` 生成的生产依赖树（见 scripts/bundle-openclaw-runtime.mjs），勿直接复制开发用 node_modules
+extraResources:
+  - from: build/openclaw-runtime/node_modules/openclaw
+    to: openclaw-core
+    filter:
+      - "**/*"
+      - "!**/.bin/**"
+  - from: build/openclaw-runtime/node_modules
+    to: node_modules
+    filter:
+      - "**/*"
+      - "!**/.bin/**"
+      - "!openclaw/**"
+
+mac:
+  target:
+    - dmg
+    - zip
+  icon: resources/icon.icns
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+
+dmg:
+  artifactName: "${productName}-${version}-${arch}.${ext}"
+
+win:
+  target:
+    - nsis
+    - portable
+  icon: resources/icon.ico
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: "${productName}-${version}-Setup.${ext}"
+
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: resources/icon.png
+  category: Development
+  maintainer: LuClaw
+
+appImage:
+  artifactName: "${productName}-${version}-${arch}.${ext}"
